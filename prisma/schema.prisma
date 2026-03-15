@@ -1,0 +1,23 @@
+// prisma/schema.prisma
+// This file configures the Prisma ORM.
+// Updated to use PostgreSQL for production deployment on Vercel.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  title     String
+  subject   String
+  deadline  DateTime
+  priority  String   @default("Medium") // "Low" | "Medium" | "High"
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
